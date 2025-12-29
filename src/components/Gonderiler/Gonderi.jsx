@@ -1,0 +1,32 @@
+import React from 'react';
+import Yorumlar from '../Yorumlar/Yorumlar';
+import BegenBolumu from './BegenBolumu';
+import GonderiBasligi from './GonderiBasligi';
+
+const Gonderi = (props) => {
+  const { gonderi, gonderiyiBegen } = props;
+
+  return (
+    <div className="post-border">
+      <GonderiBasligi
+        username={gonderi.username}
+        thumbnailUrl={gonderi.thumbnailUrl}
+      />
+      <div className="post-image-wrapper">
+        <img
+          alt="post thumbnail"
+          className="post-image"
+          src={gonderi.imageUrl}
+        />
+      </div>
+      {/* ADIM 3: BegenBolumu'ne hem beğeni sayısını hem de beğeni fonksiyonunu geçiyoruz */}
+      <BegenBolumu
+        begeniSayisi={gonderi.likes}
+        gonderiyiBegen={gonderiyiBegen}
+      />
+      <Yorumlar yorumlar={gonderi.comments} />
+    </div>
+  );
+};
+
+export default Gonderi;
